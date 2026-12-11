@@ -15,7 +15,10 @@ RUN curl -L -o /tmp/xnat.war https://github.com/NrgXnat/xnat/releases/download/$
 #for testing
 #ADD xnat.war /tmp/
 RUN rm -rf ${CATALINA_HOME}/webapps/*
+
+
 RUN mkdir ${TOMCAT_XNAT_FOLDER_PATH}
 RUN unzip -o -d ${TOMCAT_XNAT_FOLDER_PATH} /tmp/xnat.war
 RUN rm -f /tmp/xnat.war
-
+# clear Tomcat's compiled JSPs, else uses old...
+RUN rm -rf ${CATALINA_BASE}/work/Catalina/localhost/ROOT

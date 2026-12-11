@@ -36,6 +36,41 @@ import_data_folder="$xnat_data/import_data"
 # clean and replace password
 psql_pwd=$(sed -n 's/^psql_pwd=//p' xnat.cfg | sed 's/\r$//')
 
+# Update/pull base images
+if [ "$use_pg_alpine" == true ]
+then
+  readarray -d " " -t strarr <<< "$(head -1 ./postgres/dockerfile-alpine)"
+else
+  readarray -d " " -t strarr <<< "$(head -1 ./postgres/dockerfile)"
+fi
+
+PG_VERSION="${strarr[1]//[$'\t\r\n ']}"
+readarray -d " " -t strarr <<< "$(head -1 ./nginx/dockerfile)"
+NGINX_VERSION="${strarr[1]//[$'\t\r\n ']}"
+readarray -d " " -t strarr <<< "$(head -1 ./xnat/dockerfile)"
+TOMCAT_VERSION="${strarr[1]//[$'\t\r\n ']}"
+
+echo "PG_VERSION: $PG_VERSION, NGINX_VERSION: $NGINX_VERSION TOMCAT_VERSION: $TOMCAT_VERSION"
+
+if [[ $PG_VERSION != *"postgres:"* ]]; then
+  echo "Postgres image not detected in Postgres docker files - must be in 1st line of dockerfile!"
+  exit
+fi
+if [[ $NGINX_VERSION != *"nginx:"* ]]; then
+  echo "Postgres image not detected in nginx docker files - must be in 1st line of dockerfile!"
+  exit
+fi
+if [[ $TOMCAT_VERSION != *"tomcat:"* ]]; then
+  echo "tomcat image not detected in nginx docker files - must be in 1st line of dockerfile!"
+  exit
+fi
+
+echo "#######Pulling new docker images..."
+docker pull "$PG_VERSION"
+docker pull "$NGINX_VERSION"
+docker pull "$TOMCAT_VERSION"
+
+
 #psql_pwd_clean=$(awk -F= '$1=="psql_pwd" {sub(/^[^=]*=/,""); print}' xnat.cfg)
 #echo "psqlpwd: $psql_pwd clean: $psql_pwd_clean"
 #sed -i "s/$psql_pwd/$psql_pwd_clean/g"  "$install_dir/xnat.cfg"
@@ -552,10 +587,11 @@ then
 
 	  sed -i 's/_pwd=.*/_pwd=/g' xnat.cfg ./xnat/xnat.cfg
     sed -i 's/_pwd_research=.*/_pwd_research=/g' xnat.cfg ./xnat/xnat.cfg
-    rm ./xnat/conf1/*.properties
-    rm ./xnat/conf1/*.txt
-    rm ./xnat/conf1/*.ini
-    rm ./xnat/conf1/setenv.sh
+    # KEEP TO REBUILD IMAGE
+    #rm ./xnat/conf1/*.properties
+    #rm ./xnat/conf1/*.txt
+    #rm ./xnat/conf1/*.ini
+    #rm ./xnat/conf1/setenv.sh
 
     sleep 60
 

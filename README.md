@@ -2,6 +2,10 @@
 
 ## Please read full instructions: https://github.com/KCL-BMEIS/xnat-setup/wiki
 
+## Updates 11th December 2026 - 1.10.3
+* Updated to 1.10.3 default, with bug fixes that are required.
+* update_images.sh - now updates all images, and can be used to update XNAT.
+
 ## Updates 29th October - 1.10.2.1 + 
 * setup-xnat.sh moved to templates, as replaces mount points (xnat-data) when rebuilding
 * pg_maintnence.sh: removed reindex, as not necessarily good to run.
