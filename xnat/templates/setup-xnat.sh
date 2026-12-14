@@ -36,6 +36,8 @@ date >> /data/scripts/logs/setup.log
 chmod 600 /data/xnat/home/xnat.cfg
 chmod 600 /data/xnat/home/.bash_profile
 
+# remove to ensure upgrades work ok:
+rm -rf $CATALINA_BASE/work/Catalina/localhost/ROOT
 
 #ensure postgresql started
 

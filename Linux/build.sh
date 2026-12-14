@@ -359,7 +359,7 @@ if [ "$ldap" =  "true" ]; then
    if [  "${in_command,,}"  == "ci" ]; then
       rm "$xnat_home/ldap/ldap-provider.properties"
     fi
-   #sed -i  "s|#ADD  conf1/*-pro|ADD  conf1/*-pro|g" ./xnat/dockerfile
+   sed -i  "s|# ADD  conf1/*-pro|ADD  conf1/*-pro|g" ./xnat/dockerfile
 fi
 
 

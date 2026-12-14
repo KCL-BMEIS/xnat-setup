@@ -1,6 +1,6 @@
+FROM tomcat:9-jdk21-temurin-resolute
 # vulnerabilities in temrurin - focal is ubuntu 20.04 - Jammy is 22.04 - noble 24.04
 # correctto is openjdk image by amazon
-FROM  tomcat:9-jdk21-temurin-resolute
 #FROM  tomcat:9-jdk21-temurin-noble
 
 #PROXY - fill in ip:port of proxy
@@ -85,7 +85,7 @@ RUN chmod -R 770 /data/xnat/home
 RUN apt-get -yq update && apt -yq install python3-pydicom python3-docopt python3-lxml python3-requests
 
 # if ldap, uncomments in build.sh
-ADD  conf1/*-provider.properties /data/xnat/home/config/auth/
+# ADD  conf1/*-provider.properties /data/xnat/home/config/auth/
 
 
 
@@ -112,10 +112,6 @@ RUN set -eu; \
              "${OPENCV_BASE}/libopencv_java-${OPENCV_VERSION}-${classifier}.so"; \
         echo "${sha256}  /usr/java/packages/lib/libopencv_java.so" | sha256sum -c -; \
     fi
-
-RUN sed -i "s|CATALINA_OPTS} |CATALINA_OPTS} -XX:+UseContainerSupport |g" /usr/local/tomcat/bin/setenv.sh
-
-# RUN sed -i "s|CATALINA_OPTS} |CATALINA_OPTS} -XX:+UseContainerSupport -Djava.library.path=/opt/opencv/lib |g" /usr/local/tomcat/bin/setenv.sh
 
 ENV XNAT_HOME=${XNAT_HOME}
 
