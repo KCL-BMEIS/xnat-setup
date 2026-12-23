@@ -85,7 +85,7 @@ RUN chmod -R 770 /data/xnat/home
 RUN apt-get -yq update && apt -yq install python3-pydicom python3-docopt python3-lxml python3-requests
 
 # if ldap, uncomments in build.sh
-# ADD  conf1/*-provider.properties /data/xnat/home/config/auth/
+COPY  conf1/*-provider.properties /data/xnat/home/config/auth/
 
 
 
